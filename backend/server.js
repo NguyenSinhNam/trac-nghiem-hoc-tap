@@ -63,7 +63,8 @@ app.get("/api/quiz", async (req, res) => {
 
     if (
         subject !== "toan" &&
-        subject !== "tieng-viet"
+        subject !== "tieng-viet" &&
+        subject !== "tieng-anh"
     ) {
         return res.status(400).json({
             error: "Subject không hợp lệ"
@@ -163,6 +164,54 @@ app.get("/api/quiz", async (req, res) => {
 
               Chỉ trả về JSON theo schema.
               `;
+        }
+
+        // ===============================
+        // TIẾNG ANH
+        // ===============================
+
+        if (subject === "tieng-anh") {
+
+            prompt = `
+              Create 20 multiple-choice English questions for Vietnamese Grade 2 students.
+
+              Random seed for this quiz:
+              ${randomSeed}
+
+              Generate a fresh and varied set of questions each time.
+              Do not repeat questions within the same quiz.
+
+              LEVEL AND TOPICS:
+              - Suitable for Vietnamese students in Grade 2.
+              - Use very simple, familiar English vocabulary and sentence patterns.
+              - Cover common Grade 2 topics: greetings, classroom objects, school,
+                family, colors, numbers 1-20, animals, fruits, food, toys,
+                body parts, and everyday activities.
+              - Include simple patterns such as "What's this?", "What color is it?",
+                "How many ...?", "Who is this?", "I like ...", and "This is a ...".
+              - Vary the question formats: vocabulary meaning, choosing the correct
+                word, completing a short sentence, and answering a simple question.
+              - Keep spelling and grammar correct.
+              - Avoid advanced vocabulary, long sentences, and difficult grammar.
+
+              LANGUAGE:
+              - Write each question in simple English.
+              - Write all four answer choices in English.
+              - Keep each question short and clear.
+
+              FOR EACH QUESTION:
+              - Provide exactly 4 answer choices.
+              - There must be exactly 1 correct answer.
+              - The correct answer must logically and grammatically fit the question.
+              - dap_an_dung must exactly match one item in lua_chon.
+              - Use different correct-answer positions across the quiz.
+
+              IMPORTANT:
+              - All 20 questions must be different from one another.
+              - Do not make all questions use the same format.
+              - Do not include explanations or markdown.
+              - Return only JSON matching the provided schema.
+            `;
         }
 
         // ===============================

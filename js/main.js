@@ -6,29 +6,27 @@ function speakText(text) {
     }
 
     const synth = window.speechSynthesis;
-
-    // Dừng giọng đọc trước đó
     synth.cancel();
 
+    const subject = getSubject();
+    const isEnglish = subject === "tieng-anh";
+    const targetLang = isEnglish ? "en-US" : "vi-VN";
     const voices = synth.getVoices();
 
-    // Tìm giọng tiếng Việt
-    const vietnameseVoice = voices.find(voice =>
-        voice.lang.toLowerCase() === "vi-vn"
+    const targetVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === targetLang.toLowerCase()
+    ) || voices.find(voice =>
+        voice.lang.toLowerCase().startsWith(isEnglish ? "en" : "vi")
     );
 
-    const utterance =
-        new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = targetLang;
 
-    // Ưu tiên voice tiếng Việt
-    if (vietnameseVoice) {
-        utterance.voice = vietnameseVoice;
-        utterance.lang = "vi-VN";
-    } else {
-        utterance.lang = "vi-VN";
+    if (targetVoice) {
+        utterance.voice = targetVoice;
     }
 
-    utterance.rate = 0.85;
+    utterance.rate = isEnglish ? 0.85 : 0.85;
     utterance.pitch = 1;
     utterance.volume = 1;
 
@@ -79,6 +77,10 @@ function getSubject() {
 
     if (currentPage.includes("tieng-viet")) {
         return "tieng-viet";
+    }
+
+    if (currentPage.includes("tieng-anh")) {
+        return "tieng-anh";
     }
 
     return null;
@@ -226,7 +228,9 @@ function renderQuestions() {
             "question-number";
 
         questionNumber.textContent =
-            `Câu ${index + 1}`;
+            getSubject() === "tieng-anh"
+                ? `Question ${index + 1}`
+                : `Câu ${index + 1}`;
 
 
         // Nội dung câu hỏi
