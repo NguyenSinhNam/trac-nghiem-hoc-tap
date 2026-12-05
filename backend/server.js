@@ -211,6 +211,9 @@ app.get("/api/quiz", async (req, res) => {
               - Do not make all questions use the same format.
               - Do not include explanations or markdown.
               - Return only JSON matching the provided schema.
+             - Do not place all the correct answers in the same position.
+            - The content of the 20 questions must be different.
+            - Do not repeat questions within the same set.
             `;
         }
 

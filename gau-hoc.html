@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bé vui học màu sắc và số đếm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff2f6,#eef7ff,#f0fff5);font-family:Arial,sans-serif;color:#39445c}
+main{max-width:1000px;margin:auto;padding:18px}.hero,.panel{background:white;border-radius:26px;padding:24px;box-shadow:0 8px 25px #53678318}
+.hero{text-align:center}.hero .emoji{font-size:46px}h1{font-size:clamp(26px,5vw,40px);margin:8px;color:#52658a}.hero p,.hint{color:#71809b}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}button{font:inherit;cursor:pointer}
+.tab,.action{border:0;border-radius:15px;padding:13px 18px;font-weight:bold;background:#fff;box-shadow:0 4px 12px #53678320;color:#46516e}
+.tab.active{background:#79a8e8;color:white}.panel{display:none}.panel.active{display:block}h2{text-align:center}.hint{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.tile{background:#fff;border:3px solid #edf0f6;border-radius:20px;padding:12px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:bold;color:#39445c}
+.swatch{width:72px;height:72px;border-radius:20px;border:2px solid #e8edf4;box-shadow:0 3px 9px #3332}
+.objects{font-size:29px;line-height:1.4;overflow-wrap:anywhere;text-align:center}.number{font-size:26px;color:#648fd3}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.blue{background:#a9d1ff}.pink{background:#ffb8cd}.yellow{background:#ffe29a}
+.game{max-width:620px;margin:auto;background:#f6f9ff;border-radius:22px;padding:20px;text-align:center}.question{font-size:26px;font-weight:bold}.visual{font-size:clamp(42px,9vw,68px);min-height:90px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:white;border:3px solid #e8edf5;border-radius:16px;padding:15px;font-size:19px;font-weight:bold;color:#39445c;min-height:65px}
+.feedback{min-height:32px;font-size:19px;font-weight:bold;margin:14px 0}.good{color:#22966d}.bad{color:#bc7841}
+footer{text-align:center;color:#8491a8;font-size:13px;margin:18px}
+@media(max-width:520px){main{padding:10px}.hero,.panel{padding:16px}.tab{flex:1;padding:12px 8px;font-size:14px}.grid{grid-template-columns:1fr 1fr}.answers{gap:7px}.answer{font-size:16px;padding:10px}}
+</style></head><body><main>
+<header class="hero"><div class="emoji">🧸 🌈 ⭐</div><h1>Bé vui học màu sắc & số đếm</h1><p>Cùng khám phá thế giới đầy màu sắc và những con số nhé!</p></header>
+<nav><button class="tab active" data-page="colors">🎨 Học màu sắc</button><button class="tab" data-page="numbers">🔢 Học đếm số</button><button class="tab" data-page="game">🎯 Bé thử tài</button></nav>
+<section class="panel active" id="colors"><h2>🎨 Những màu sắc xinh xắn</h2><p class="hint">Bé chạm vào ô màu để nghe tên màu nhé!</p><div class="grid" id="colorGrid"></div><div class="actions"><button class="action blue" id="allColors">🔊 Nghe tên các màu</button></div></section>
+<section class="panel" id="numbers"><h2>🔢 Bé tập đếm từ 1 đến 10</h2><p class="hint">Nhìn hình, cùng đếm rồi chạm vào thẻ số để nghe đọc nhé!</p><div class="grid" id="numberGrid"></div><div class="actions"><button class="action blue" id="allNumbers">🔊 Đọc các số</button></div></section>
+<section class="panel" id="game"><h2>🎯 Bé thử tài nào!</h2><p class="hint">Chọn đáp án đúng cho câu hỏi về màu sắc hoặc số lượng.</p><div class="game"><div class="question" id="question"></div><div class="visual" id="visual"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="action blue" id="hear">🔊 Nghe câu hỏi</button><button class="action pink" id="next">Câu tiếp theo ➜</button></div></div></section>
+<footer>Học mà chơi – chơi mà học 💛 Bé có thể nhờ người lớn cùng học nhé!</footer></main>
+<script>
+const colors=[["Đỏ","#ff5967","🍓"],["Vàng","#ffd447","🌞"],["Xanh dương","#55a9f5","🐳"],["Xanh lá","#55c78a","🍀"],["Cam","#ff9b45","🍊"],["Tím","#a98bea","🍇"],["Hồng","#ff9fca","🌸"],["Trắng","#fff","☁️"],["Đen","#39445c","🐈"],["Nâu","#a97852","🐻"]];
+const things=["🍎","⭐","🐥","🧸","🍓","🚗","🦋","⚽","🐠","🌼"];
+function say(t){if(!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";u.rate=.82;let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith("vi"));if(v)u.voice=v;speechSynthesis.speak(u)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="game")newQ()});
+colors.forEach(c=>{let b=document.createElement("button");b.className="tile";let s=document.createElement("span");s.className="swatch";s.style.background=c[1];let n=document.createElement("span");n.textContent=c[0];let e=document.createElement("small");e.textContent=c[2];b.append(s,n,e);b.onclick=()=>say("Màu "+c[0]);document.getElementById("colorGrid").append(b)});
+document.getElementById("allColors").onclick=()=>say("Đỏ. Vàng. Xanh dương. Xanh lá. Cam. Tím. Hồng. Trắng. Đen. Nâu.");
+for(let n=1;n<=10;n++){let b=document.createElement("button");b.className="tile";let o=document.createElement("div");o.className="objects";o.textContent=things[n-1].repeat(n);let v=document.createElement("strong");v.className="number";v.textContent=n;let t=document.createElement("small");t.textContent="Chạm để nghe số "+n;b.append(o,v,t);b.onclick=()=>say(String(n));document.getElementById("numberGrid").append(b)}
+document.getElementById("allNumbers").onclick=()=>say("Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười.");
+let spoken="";
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function newQ(){let a=document.getElementById("answers"),f=document.getElementById("feedback");a.innerHTML="";f.textContent="";f.className="feedback";let color=Math.random()<.5;
+let choices=[],correct;
+if(color){let target=colors[Math.floor(Math.random()*colors.length)];spoken="Con hãy chọn màu "+target[0]+" nhé!";correct=target[0];document.getElementById("visual").textContent="🎨";choices=shuffle([target,...shuffle(colors.filter(x=>x!==target)).slice(0,3)]).map(x=>x[0])}
+else{let n=1+Math.floor(Math.random()*5),em=things[Math.floor(Math.random()*things.length)];spoken="Có bao nhiêu hình "+em+"?";correct=String(n);document.getElementById("visual").textContent=em.repeat(n);choices=shuffle([...new Set([n,Math.max(1,n-1),Math.min(5,n+1),1+Math.floor(Math.random()*5)])]);while(choices.length<4){let x=1+Math.floor(Math.random()*5);if(!choices.includes(x))choices.push(x)}choices=choices.map(String)}
+document.getElementById("question").textContent=spoken;choices.forEach(x=>{let b=document.createElement("button");b.className="answer";b.textContent=x;b.onclick=()=>{a.querySelectorAll("button").forEach(z=>z.disabled=true);if(x===correct){f.textContent="🎉 Giỏi quá! Chính xác rồi!";f.className="feedback good";say("Giỏi quá! Chính xác rồi!")}else{f.textContent="🌱 Không sao, mình thử câu tiếp theo nhé!";f.className="feedback bad";say("Không sao, mình thử lại nhé!")}};a.append(b)})}
+document.getElementById("next").onclick=newQ;document.getElementById("hear").onclick=()=>say(spoken);newQ();
+</script></body></html>
